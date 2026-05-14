@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DriveFlow | Vehicle Rental Portal</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="site-bg">
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <div class="bg-grid"></div>
+</div>
+
+<main class="page-shell">
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">DF</span>
+            <span class="brand-text">DriveFlow</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/">Cars</a>
+            <a th:if="${isUser}" href="/history">Booking History</a>
+            <a th:if="${isAdmin}" href="/admin/cars/new">Add Car</a>
+            <a th:if="${sessionUsername == null}" href="/login">Login</a>
+            <a th:if="${sessionUsername == null}" href="/register">Register</a>
+            <span class="nav-user" th:if="${sessionUsername != null}" th:text="${'Signed in as ' + sessionFullName}"></span>
+            <a th:if="${sessionUsername != null}" href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <section class="flash-stack" th:if="${success != null || error != null}">
+        <div class="flash flash-success" th:if="${success != null}" th:text="${success}"></div>
+        <div class="flash flash-error" th:if="${error != null}" th:text="${error}"></div>
+    </section>
+
+    <section class="hero hero-home">
+        <div class="hero-copy">
+            <p class="eyebrow">Vehicle rental management</p>
+            <h1>Premium booking experience...</h1>
+            <p class="hero-text">
+                Browse the fleet, run availability checks, reserve vehicles with live pricing, and track every booking
+                from a polished dashboard built for both users and admins.
+            </p>
+            <div class="hero-actions">
+                <a class="button button-primary" th:if="${isAdmin}" href="/admin/cars/new">Add New Car</a>
+                <a class="button button-primary" th:if="${sessionUsername == null}" href="/login">User Login</a>
+                <a class="button button-secondary" th:if="${sessionUsername == null}" href="/register">Create Account</a>
+                <a class="button button-secondary" th:if="${isUser}" href="/history">View Booking History</a>
+            </div>
+           
+        </div>
+
+        <div class="hero-panel">
+            <div class="stat-card stat-card-featured">
+                <span>Fleet Overview</span>
+                <strong id="carCount" th:text="${#lists.size(cars)}">0</strong>
+                <p>Vehicles currently listed for rental.</p>
+            </div>
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <span>Availability</span>
+                    <strong th:text="${selectedStartDate != null and selectedEndDate != null ? 'Active' : 'Ready'}">Ready</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Booking Flow</span>
+                    <strong>Live</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="toolbar toolbar-wide">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow">Discovery</p>
+                <h2>Find the right car for the right dates</h2>
+            </div>
+            <p>Use instant search and date filters without changing the booking workflow.</p>
+        </div>
+
+        <form class="availability-form" method="get" action="/">
+            <div class="field-card">
+                <label for="searchInput">Search cars</label>
+                <input id="searchInput" type="search" placeholder="Search by brand, model, or type">
+            </div>
+            <div class="field-card">
+                <label for="typeFilter">Filter by type</label>
+                <select id="typeFilter">
+                    <option value="all">All types</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Luxury">Luxury</option>
+                </select>
+            </div>
+            <div class="field-card">
+                <label for="startDate">Start date</label>
+                <input id="startDate" name="startDate" type="date" th:value="${selectedStartDate}">
+            </div>
+            <div class="field-card">
+                <label for="endDate">End date</label>
+                <input id="endDate" name="endDate" type="date" th:value="${selectedEndDate}">
+            </div>
+            <div class="toolbar-actions toolbar-actions-stacked">
+                <button class="button button-primary" type="submit">Check Availability</button>
+                <a class="button button-secondary" href="/">Reset</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="results-header">
+        <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Car Listing</h2>
+        </div>
+        <p id="resultsLabel">Browse and book your next rental vehicle</p>
+    </section>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(cars)}">
+        <h2>No cars added yet</h2>
+        <p>Admins can add vehicles to start accepting bookings.</p>
+        <a class="button button-primary" th:if="${isAdmin}" href="/admin/cars/new">Add First Car</a>
+    </section>
+
+    <section class="card-grid" th:unless="${#lists.isEmpty(cars)}">
+        <article class="car-card"
+                 th:each="car : ${cars}"
+                 th:attr="data-brand=${car.brand},data-model=${car.model},data-type=${car.type},data-price=${car.pricePerDay}">
+            <div class="card-accent"></div>
+            <div class="card-top">
+                <span class="car-type" th:text="${car.type}">SUV</span>
+                <span class="price-tag">Rs <span th:text="${#numbers.formatDecimal(car.pricePerDay, 1, 2)}">1,500</span>/day</span>
+            </div>
+            <div class="card-heading">
+                <h3 th:text="${car.brand}">Toyota</h3>
+                <p class="car-model" th:text="${car.model}">Innova</p>
+            </div>
+
+            <div class="status-line"
+                 th:classappend="${selectedStartDate != null and selectedEndDate != null and unavailableCarIds.contains(car.id)} ? ' status-unavailable' : ' status-available'">
+                <span th:if="${selectedStartDate == null or selectedEndDate == null}">Select dates to run an availability check</span>
+                <span th:if="${selectedStartDate != null and selectedEndDate != null and !unavailableCarIds.contains(car.id)}">Available for the selected dates</span>
+                <span th:if="${selectedStartDate != null and selectedEndDate != null and unavailableCarIds.contains(car.id)}">Not available for the selected dates</span>
+            </div>
+
+            <form class="booking-form" th:if="${isUser}" action="/bookings" method="post">
+                <input type="hidden" name="carId" th:value="${car.id}">
+                <div class="booking-grid">
+                    <div class="field-card field-card-compact">
+                        <label th:for="${'bookingStart-' + car.id}">Rental start</label>
+                        <input class="booking-start" th:id="${'bookingStart-' + car.id}" name="startDate" type="date" th:value="${selectedStartDate}" required>
+                    </div>
+                    <div class="field-card field-card-compact">
+                        <label th:for="${'bookingEnd-' + car.id}">Rental end</label>
+                        <input class="booking-end" th:id="${'bookingEnd-' + car.id}" name="endDate" type="date" th:value="${selectedEndDate}" required>
+                    </div>
+                </div>
+                <p class="price-preview">Estimated price: <strong class="booking-price">Rs 0.00</strong></p>
+                <button class="button button-primary button-full" type="submit"
+                        th:disabled="${selectedStartDate != null and selectedEndDate != null and unavailableCarIds.contains(car.id)}">
+                    Book Now
+                </button>
+            </form>
+
+            <div class="card-footer card-footer-login" th:if="${!isUser}">
+                <span>Log in as a user to book this vehicle.</span>
+                <a class="text-link-inline" href="/login">Login</a>
+            </div>
+        </article>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

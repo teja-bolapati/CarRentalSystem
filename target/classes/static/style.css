@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+.preview-vehicle-chip{
+    background:rgba(255,255,255,0.15);
+
+    padding:0.5rem 0.9rem;
+
+    border-radius:999px;
+
+    display:inline-block;
+
+    margin-bottom:1rem;
+}
+
+.preview-card h2{
+    font-size:2.5rem;
+}
+
+.preview-meta{
+    margin-top:2rem;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* HISTORY */
+
+.history-metrics{
+    display:flex;
+    gap:1rem;
+    margin-top:auto;
+}
+
+.metric-pill{
+    flex:1;
+
+    background:#eef1ef;
+
+    border-radius:20px;
+
+    padding:1rem;
+}
+
+.metric-pill span{
+    display:block;
+    color:var(--muted);
+    margin-bottom:0.5rem;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1200px){
+
+    .hero,
+    .auth-card-split,
+    .form-layout,
+    .form-panel{
+        grid-template-columns:1fr;
+    }
+
+    .availability-form{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .preview-card{
+        position:static;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero,
+    .toolbar,
+    .auth-card,
+    .auth-card-split,
+    .panel-premium,
+    .auth-form,
+    .car-form{
+        padding:1.5rem;
+    }
+
+    .hero-copy h1,
+    .auth-copy h1{
+        font-size:3rem;
+    }
+
+    .section-heading,
+    .results-header,
+    .topbar{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .availability-form,
+    .booking-grid,
+    .stat-grid{
+        grid-template-columns:1fr;
+    }
+
+    .hero-actions,
+    .history-metrics{
+        flex-direction:column;
+    }
+
+    .button{
+        width:100%;
+    }
+
+    .nav-links{
+        width:100%;
+        justify-content:flex-start;
+        gap:1rem;
+    }
+
+}

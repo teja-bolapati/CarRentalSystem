@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Car | DriveFlow</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="site-bg">
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <div class="bg-grid"></div>
+</div>
+
+<main class="page-shell">
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">DF</span>
+            <span class="brand-text">DriveFlow</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/">Cars</a>
+            <a href="/history" th:if="${sessionRole == 'USER'}">Booking History</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <section class="form-layout form-layout-showcase">
+        <div class="form-copy panel-premium">
+            <p class="eyebrow">Admin vehicle access</p>
+            <h1>Add a New Rental Car</h1>
+            <p>
+                Publish new vehicles with a clean admin experience. Keep your fleet polished with consistent vehicle
+                details, pricing, and category labels.
+            </p>
+            <ul class="feature-list">
+                <li>Responsive form layout for desktop and mobile</li>
+                <li>Live visual preview while entering details</li>
+                <li>Same backend workflow and save action as before</li>
+            </ul>
+            <a class="button button-secondary" href="/">Back to Dashboard</a>
+        </div>
+
+        <div class="form-panel">
+            <form action="/admin/cars" method="post" class="car-form premium-form">
+                <div class="form-header">
+                    <h2>Vehicle Details</h2>
+                    <p>Everything you enter here will appear directly in the rental catalog.</p>
+                </div>
+
+                <label for="brand">Brand</label>
+                <input id="brand" name="brand" type="text" placeholder="Toyota" required>
+
+                <label for="model">Model</label>
+                <input id="model" name="model" type="text" placeholder="Fortuner" required>
+
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="">Select a type</option>
+                    <option value="Sedan">Sedan</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Hatchback">Hatchback</option>
+                    <option value="Luxury">Luxury</option>
+                </select>
+
+                <label for="pricePerDay">Price Per Day</label>
+                <input id="pricePerDay" name="pricePerDay" type="number" min="1" step="0.01" placeholder="4500" required>
+
+                <button class="button button-primary button-full" type="submit">Save Car</button>
+            </form>
+
+            <aside class="preview-card preview-card-luxury">
+                <p class="preview-label">Live Preview</p>
+                <div class="preview-vehicle-chip">Premium listing</div>
+                <h2 id="previewBrand">Your brand</h2>
+                <p id="previewModel">Your model</p>
+                <div class="preview-meta">
+                    <span id="previewType">Type</span>
+                    <strong id="previewPrice">Rs 0.00/day</strong>
+                </div>
+            </aside>
+        </div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking History | DriveFlow</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="site-bg">
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <div class="bg-grid"></div>
+</div>
+
+<main class="page-shell">
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">DF</span>
+            <span class="brand-text">DriveFlow</span>
+        </a>
+        <nav class="nav-links">
+            <a href="/">Cars</a>
+            <a href="/history">Booking History</a>
+            <a href="/logout">Logout</a>
+        </nav>
+    </header>
+
+    <section class="results-header results-header-wide">
+        <div>
+            <p class="eyebrow">My account</p>
+            <h1 class="history-title">Booking History</h1>
+            <p class="hero-text">A clean record of every confirmed rental in your account.</p>
+        </div>
+        <a class="button button-secondary" href="/">Back to Listings</a>
+    </section>
+
+    <section class="flash-stack" th:if="${success != null || error != null}">
+        <div class="flash flash-success" th:if="${success != null}" th:text="${success}"></div>
+        <div class="flash flash-error" th:if="${error != null}" th:text="${error}"></div>
+    </section>
+
+    <section class="empty-state" th:if="${#lists.isEmpty(bookings)}">
+        <h2>No bookings yet</h2>
+        <p>Your confirmed rentals will appear here once you book a car.</p>
+        <a class="button button-primary" href="/">Book a Car</a>
+    </section>
+
+    <section class="history-grid" th:unless="${#lists.isEmpty(bookings)}">
+        <article class="history-card" th:each="booking : ${bookings}">
+            <div class="card-accent"></div>
+            <div class="card-top">
+                <span class="car-type" th:text="${booking.car.type}">SUV</span>
+                <span class="status-chip" th:text="${booking.status}">CONFIRMED</span>
+            </div>
+            <div class="card-heading">
+                <h3 th:text="${booking.car.brand + ' ' + booking.car.model}">Toyota Innova</h3>
+                <p class="history-meta">
+                    <span th:text="${booking.startDate}">2026-04-20</span>
+                    to
+                    <span th:text="${booking.endDate}">2026-04-22</span>
+                </p>
+            </div>
+            <div class="history-metrics">
+                <div class="metric-pill">
+                    <span>Duration</span>
+                    <strong th:text="${booking.rentalDays + ' day(s)'}">3 day(s)</strong>
+                </div>
+                <div class="metric-pill">
+                    <span>Total</span>
+                    <strong th:text="${'Rs ' + #numbers.formatDecimal(booking.totalPrice, 1, 2)}">Rs 9600.00</strong>
+                </div>
+            </div>
+        </article>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | DriveFlow</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="site-bg">
+    <div class="bg-orb bg-orb-one"></div>
+    <div class="bg-orb bg-orb-two"></div>
+    <div class="bg-grid"></div>
+</div>
+
+<main class="page-shell auth-shell">
+    <section class="auth-card auth-card-split">
+        <div class="form-copy panel-premium auth-copy">
+            <p class="eyebrow">Secure access</p>
+            <h1>Welcome back to a smoother rental experience.</h1>
+            <p>Users can book and track rental history. Admins can log in to add new cars to the platform.</p>
+
+            <div class="auth-badges">
+                <div class="mini-badge">
+                    <span>Admin</span>
+                    <strong>admin / admin123</strong>
+                </div>
+                <div class="mini-badge">
+                    <span>User</span>
+                    <strong>rahul / user123</strong>
+                </div>
+            </div>
+        </div>
+
+        <form class="car-form premium-form auth-form" action="/login" method="post">
+            <div class="form-header">
+                <h2>Login</h2>
+                <p>Continue to bookings, history, and admin actions.</p>
+            </div>
+
+            <div class="flash flash-success" th:if="${success != null}" th:text="${success}"></div>
+            <div class="flash flash-error" th:if="${error != null}" th:text="${error}"></div>
+
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" required>
+
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" required>
+
+            <button class="button button-primary button-full" type="submit">Login</button>
+            <a class="button button-secondary button-full" href="/register">Create User Account</a>
+            <a class="text-link" href="/">Back to Cars</a>
+        </form>
+    </section>
+</main>
+</body>
+</html>
